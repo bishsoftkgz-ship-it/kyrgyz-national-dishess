@@ -1,0 +1,133 @@
+{
+  "project": {
+    "id": "kyrgyz-national-drinks",
+    "title": "Улуттук суусундуктар",
+    "title_ru": "Национальные напитки Кыргызстана",
+    "title_en": "Kyrgyz National Drinks",
+    "version": "1.0",
+    "languages": ["ky", "ru", "en"]
+  },
+  "intro": {
+    "ky": "Кыргыз элинин улуттук суусундуктары бир гана чаңкоону кандырбестен, күнүмдүк турмушта жана салттуу дасторкондо өзгөчө орунду ээлейт. Алар негизинен дан азыктарынан жана сүттөн даярдалат.",
+    "ru": "Национальные напитки кыргызского народа не только утоляют жажду, но и занимают особое место в традиционном быту и культуре кыргызского дасторкана. В основном их готовят из зерновых продуктов и молока.",
+    "en": "Kyrgyz national drinks are not only refreshing but also hold a special place in traditional life and Kyrgyz food culture. They are mainly prepared from grains and dairy products."
+  },
+  "categories": [
+    {
+      "id": "grain",
+      "name": {
+        "ky": "Дан азыктарынан жасалган суусундуктар",
+        "ru": "Напитки из зерновых продуктов",
+        "en": "Grain-Based Drinks"
+      }
+    },
+    {
+      "id": "milk",
+      "name": {
+        "ky": "Сүттөн жасалган суусундуктар",
+        "ru": "Напитки из молока",
+        "en": "Milk-Based Drinks"
+      }
+    }
+  ],
+  "products": [
+    {
+      "id": "maksym",
+      "category_id": "grain",
+      "name": {
+        "ky": "Максым",
+        "ru": "Максым",
+        "en": "Maksym"
+      },
+      "description": {
+        "ky": "Арпа, буудай же жүгөрүнүн талканынан жасалган, бир аз кычкылкыл, абдан ток кармоочу жана чаңкоону эң жакшы кандыруучу суусундук. Аны «кыргыз сырасы» деп да атап коюшат.",
+        "ru": "Напиток, приготовленный из толокна ячменя, пшеницы или кукурузы. Он имеет слегка кисловатый вкус, хорошо насыщает и отлично утоляет жажду. Его также часто называют «кыргызским пивом».",
+        "en": "A drink made from ground barley, wheat, or corn. It has a slightly sour taste, is filling, and is excellent for quenching thirst. It is also often called Kyrgyz beer."
+      }
+    },
+    {
+      "id": "zharma",
+      "category_id": "grain",
+      "name": {
+        "ky": "Жарма",
+        "ru": "Жарма",
+        "en": "Zharma"
+      },
+      "description": {
+        "ky": "Максымга окшош, бирок ачытыла элек жаңы же айран аралаштырылып жасалган жеңил түрү.",
+        "ru": "Напиток, похожий на максым, но представляющий собой более лёгкий вариант — свежий, неброжёный или смешанный с айраном.",
+        "en": "A drink similar to maksym, but lighter. It can be prepared fresh without fermentation or mixed with ayran."
+      }
+    },
+    {
+      "id": "bozo",
+      "category_id": "grain",
+      "name": {
+        "ky": "Бозо",
+        "ru": "Бозо",
+        "en": "Bozo"
+      },
+      "description": {
+        "ky": "Арпа, таруу же буудайдын согулунан (уютунан) жасалган, бир аз коюу жана өзгөчө даамы бар байыркы суусундук. Ал кышкысын адамды жылытып, күч-кубат берет.",
+        "ru": "Древний, слегка густой напиток, который готовят из ячменя, пшена или пшеницы. Он обладает согревающим эффектом и традиционно употребляется в холодное время года.",
+        "en": "An ancient, slightly thick drink made from barley, millet, or wheat. It has a warming character and is traditionally enjoyed during the cold season."
+      }
+    },
+    {
+      "id": "kymyz",
+      "category_id": "milk",
+      "name": {
+        "ky": "Кымыз",
+        "ru": "Кымыз",
+        "en": "Kymyz"
+      },
+      "description": {
+        "ky": "Бээнин сүтүнөн (саамалынан) атайын сабада же челекте ачытылып жасалган кыргыздын эң сыйлуу улуттук суусундуктарынын бири. Кымыз кыргыз маданиятында меймандостуктун жана сыйдын белгиси болуп саналат.",
+        "ru": "Один из самых почитаемых национальных напитков кыргызского народа. Его делают из свежего кобыльего молока (саамал), которое традиционно заквашивают в специальном кожаном мешке — саба — или деревянной ёмкости. Кымыз является важной частью кыргызской культуры гостеприимства.",
+        "en": "One of the most honored traditional Kyrgyz drinks. It is made from fresh mare's milk (saamal), traditionally fermented in a special leather container called saba or in a wooden vessel. Kymyz is an important symbol of Kyrgyz hospitality and tradition."
+      }
+    },
+    {
+      "id": "ayran",
+      "category_id": "milk",
+      "name": {
+        "ky": "Айран",
+        "ru": "Айран",
+        "en": "Ayran"
+      },
+      "description": {
+        "ky": "Уйдун же койдун кайнатылган жылуу сүтүнө уютку салып уютулган, кеңири таралган ак азык. Айран өзүнчө ичилет жана көптөгөн улуттук тамактар менен кошо берилет.",
+        "ru": "Распространённый молочный продукт, который получают путём добавления закваски в тёплое кипячёное коровье или овечье молоко. Айран пьют отдельно и подают вместе со многими блюдами.",
+        "en": "A popular dairy drink made by adding a starter culture to warm boiled cow's or sheep's milk. Ayran is enjoyed on its own and commonly served alongside many traditional dishes."
+      }
+    },
+    {
+      "id": "chalap",
+      "category_id": "milk",
+      "name": {
+        "ky": "Чалап (Шалгам)",
+        "ru": "Чалап (Шалгам)",
+        "en": "Chalap (Shalgam)"
+      },
+      "description": {
+        "ky": "Айранга таза булак суусун жана бир аз туз кошуп аралаштыруудан алынган, жайдын ысык күндөрүндө сергитүүчү суусундук.",
+        "ru": "Освежающий напиток для жарких летних дней. Его получают путём смешивания айрана с чистой водой и небольшим количеством соли.",
+        "en": "A refreshing drink for hot summer days. It is made by mixing ayran with clean water and a small amount of salt."
+      }
+    },
+    {
+      "id": "kurut",
+      "category_id": "milk",
+      "name": {
+        "ky": "Курут (шорподогу)",
+        "ru": "Курут (в бульоне)",
+        "en": "Kurut in Broth"
+      },
+      "description": {
+        "ky": "Кургатылган курутту ысык сууга же шорпого эзип жасалган суусундук. Муну көбүнчө улуттук эт тамактары менен кошо ичишет.",
+        "ru": "Напиток, который готовят путём растворения сухого курута в горячей воде или мясном бульоне. Его традиционно пьют вместе с национальными мясными блюдами.",
+        "en": "A drink made by dissolving dried kurut in hot water or meat broth. It is traditionally enjoyed alongside national meat dishes."
+      }
+    }
+  ]
+}

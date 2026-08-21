@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Улуттук суусундуктар</title>
+
+    <meta
+        name="description"
+        content="Национальные напитки кыргызского народа"
+    >
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap"
+        rel="stylesheet"
+    >
+</head>
+
+<body>
+
+<div class="site">
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <div class="header-inner">
+
+            <a href="./" class="logo">
+
+                <span class="logo-mark">✦</span>
+
+                <span class="logo-text">
+                    <strong>УЛУТТУК</strong>
+                    <small>СУУСУНДУКТАР</small>
+                </span>
+
+            </a>
+
+            <div class="languages">
+
+                <button
+                    class="language active"
+                    data-lang="ky">
+                    KG
+                </button>
+
+                <button
+                    class="language"
+                    data-lang="ru">
+                    RU
+                </button>
+
+                <button
+                    class="language"
+                    data-lang="en">
+                    EN
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-pattern"></div>
+
+        <div class="hero-inner">
+
+            <div class="hero-kicker">
+
+                <span></span>
+
+                <span id="hero-kicker">
+                    КЫРГЫЗ ЭЛИНИН МУРАСЫ
+                </span>
+
+                <span></span>
+
+            </div>
+
+
+            <h1 id="hero-title">
+
+                Улуттук<br>
+
+                <em>суусундуктар</em>
+
+            </h1>
+
+
+            <p
+                id="hero-description"
+                class="hero-description">
+            </p>
+
+
+            <div class="hero-bottom">
+
+                <div class="hero-line"></div>
+
+                <div class="hero-count">
+
+                    <strong id="hero-count">
+                        7
+                    </strong>
+
+                    <span id="hero-count-text">
+                        түрү
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CATALOG -->
+
+    <main class="catalog">
+
+        <div class="catalog-top">
+
+            <div>
+
+                <div class="eyebrow">
+
+                    <span>01</span>
+
+                    <span id="catalog-label">
+                        КАТАЛОГ
+                    </span>
+
+                </div>
+
+
+                <h2 id="catalog-title">
+                    Дасторкондун суусундуктары
+                </h2>
+
+            </div>
+
+
+            <p id="catalog-description"></p>
+
+        </div>
+
+
+        <!-- CATEGORY FILTER -->
+
+        <div
+            id="filters"
+            class="filters">
+        </div>
+
+
+        <!-- PRODUCTS -->
+
+        <section
+            id="products"
+            class="products">
+        </section>
+
+
+        <!-- LOADING -->
+
+        <div
+            id="loading"
+            class="loading">
+
+            <div class="loading-symbol">
+                ✦
+            </div>
+
+            <p>
+                Маалымат жүктөлүүдө...
+            </p>
+
+        </div>
+
+
+        <!-- ERROR -->
+
+        <div
+            id="error"
+            class="error hidden">
+
+            <div class="error-symbol">
+                !
+            </div>
+
+            <h3>
+                Маалыматты жүктөө мүмкүн эмес
+            </h3>
+
+            <p>
+                db.json файлы табылган жок же аны окууда
+                ката кетти.
+            </p>
+
+            <button onclick="loadDatabase()">
+                Кайра аракет кылуу
+            </button>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <div class="footer-inner">
+
+            <div class="footer-brand">
+
+                <span>✦</span>
+
+                <div>
+
+                    <strong>
+                        УЛУТТУК СУУСУНДУКТАР
+                    </strong>
+
+                    <small>
+                        Кыргыз элинин улуттук мурасы
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-country">
+                КЫРГЫЗ РЕСПУБЛИКАСЫ
+            </div>
+
+        </div>
+
+    </footer>
+
+</div>
+
+
+<!-- MODAL -->
+
+<div
+    id="modal"
+    class="modal">
+
+    <div
+        class="modal-backdrop"
+        onclick="closeModal()">
+    </div>
+
+
+    <div class="modal-box">
+
+        <button
+            class="modal-close"
+            onclick="closeModal()">
+            ×
+        </button>
+
+
+        <div id="modal-content"></div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+let database = null;
+
+let currentLanguage = "ky";
+
+let currentCategory = "all";
+
+
+const translations = {
+
+    ky: {
+
+        catalog: "КАТАЛОГ",
+
+        heroCount: "түрү",
+
+        read: "Толук маалымат",
+
+        all: "БАРДЫГЫ",
+
+        heroKicker:
+            "КЫРГЫЗ ЭЛИНИН МУРАСЫ",
+
+        heroTitle:
+            "Улуттук<br><em>суусундуктар</em>",
+
+        catalogTitle:
+            "Дасторкондун суусундуктары",
+
+        catalogDescription:
+            "Кыргыздын улуттук суусундуктары дан жана сүт азыктарынан даярдалып, элдин күнүмдүк турмушунда жана салттуу дасторконунда өзгөчө орунду ээлейт."
+
+    },
+
+
+    ru: {
+
+        catalog: "КАТАЛОГ",
+
+        heroCount: "напитков",
+
+        read: "Подробнее",
+
+        all: "ВСЕ",
+
+        heroKicker:
+            "НАСЛЕДИЕ КЫРГЫЗСКОГО НАРОДА",
+
+        heroTitle:
+            "Национальные<br><em>напитки</em>",
+
+        catalogTitle:
+            "Напитки кыргызского дасторкана",
+
+        catalogDescription:
+            "Национальные напитки Кыргызстана готовятся из зерновых и молочных продуктов и занимают особое место в традиционной культуре и повседневной жизни народа."
+
+    },
+
+
+    en: {
+
+        catalog: "CATALOG",
+
+        heroCount: "drinks",
+
+        read: "Read more",
+
+        all: "ALL",
+
+        heroKicker:
+            "HERITAGE OF THE KYRGYZ PEOPLE",
+
+        heroTitle:
+            "Kyrgyz<br><em>national drinks</em>",
+
+        catalogTitle:
+            "Drinks of the Kyrgyz dastorkon",
+
+        catalogDescription:
+            "Traditional Kyrgyz drinks are mainly prepared from grains and dairy products and hold a special place in the country's food culture."
+
+    }
+
+};
+
+
+/* ==========================================
+   LOAD DATABASE
+========================================== */
+
+async function loadDatabase() {
+
+    const loading =
+        document.getElementById("loading");
+
+    const error =
+        document.getElementById("error");
+
+    const products =
+        document.getElementById("products");
+
+
+    loading.classList.remove("hidden");
+
+    error.classList.add("hidden");
+
+    products.innerHTML = "";
+
+
+    try {
+
+        const response =
+            await fetch("./db.json", {
+                cache: "no-cache"
+            });
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                "db.json not found"
+            );
+
+        }
+
+
+        database =
+            await response.json();
+
+
+        loading.classList.add("hidden");
+
+
+        updateInterface();
+
+        renderFilters();
+
+        renderProducts();
+
+
+        const params =
+            new URLSearchParams(
+                window.location.search
+            );
+
+
+        const productId =
+            params.get("product");
+
+
+        if (productId) {
+
+            setTimeout(() => {
+
+                openProduct(productId);
+
+            }, 300);
+
+        }
+
+
+    } catch (errorObject) {
+
+        console.error(errorObject);
+
+        loading.classList.add("hidden");
+
+        error.classList.remove("hidden");
+
+    }
+
+}
+
+
+/* ==========================================
+   UPDATE INTERFACE
+========================================== */
+
+function updateInterface() {
+
+    const text =
+        translations[currentLanguage];
+
+
+    document.getElementById(
+        "hero-count"
+    ).textContent =
+        database.products.length;
+
+
+    document.getElementById(
+        "hero-count-text"
+    ).textContent =
+        text.heroCount;
+
+
+    document.getElementById(
+        "hero-kicker"
+    ).textContent =
+        text.heroKicker;
+
+
+    document.getElementById(
+        "hero-title"
+    ).innerHTML =
+        text.heroTitle;
+
+
+    document.getElementById(
+        "hero-description"
+    ).textContent =
+        database.intro[
+            currentLanguage
+        ] || database.intro.ru;
+
+
+    document.getElementById(
+        "catalog-label"
+    ).textContent =
+        text.catalog;
+
+
+    document.getElementById(
+        "catalog-title"
+    ).textContent =
+        text.catalogTitle;
+
+
+    document.getElementById(
+        "catalog-description"
+    ).textContent =
+        text.catalogDescription;
+
+}
+
+
+/* ==========================================
+   FILTERS
+========================================== */
+
+function renderFilters() {
+
+    const container =
+        document.getElementById("filters");
+
+
+    container.innerHTML = "";
+
+
+    const allButton =
+        document.createElement("button");
+
+
+    allButton.className =
+        "filter active";
+
+
+    allButton.textContent =
+        translations[
+            currentLanguage
+        ].all;
+
+
+    allButton.onclick = () => {
+
+        currentCategory = "all";
+
+        renderFilters();
+
+        renderProducts();
+
+    };
+
+
+    if (currentCategory === "all") {
+
+        allButton.classList.add("active");
+
+    }
+
+
+    container.appendChild(allButton);
+
+
+    database.categories.forEach(
+        category => {
+
+            const button =
+                document.createElement("button");
+
+
+            button.className =
+                "filter";
+
+
+            if (
+                currentCategory ===
+                category.id
+            ) {
+
+                button.classList.add(
+                    "active"
+                );
+
+            }
+
+
+            button.textContent =
+                category.name[
+                    currentLanguage
+                ];
+
+
+            button.onclick = () => {
+
+                currentCategory =
+                    category.id;
+
+                renderFilters();
+
+                renderProducts();
+
+            };
+
+
+            container.appendChild(button);
+
+        }
+    );
+
+}
+
+
+/* ==========================================
+   RENDER PRODUCTS
+========================================== */
+
+function renderProducts() {
+
+    const container =
+        document.getElementById("products");
+
+
+    container.innerHTML = "";
+
+
+    let products =
+        database.products;
+
+
+    if (
+        currentCategory !== "all"
+    ) {
+
+        products =
+            products.filter(
+                product =>
+                    product.category_id ===
+                    currentCategory
+            );
+
+    }
+
+
+    products.forEach(
+        (product, index) => {
+
+
+        const name =
+            getName(product);
+
+
+        const description =
+            getDescription(product);
+
+
+        const category =
+            database.categories.find(
+                item =>
+                    item.id ===
+                    product.category_id
+            );
+
+
+        const categoryName =
+            category
+                ?.name?.[
+                    currentLanguage
+                ]
+            ||
+            "";
+
+
+        const card =
+            document.createElement("article");
+
+
+        card.className =
+            "product";
+
+
+        card.style.setProperty(
+            "--delay",
+            `${index * 0.07}s`
+        );
+
+
+        card.innerHTML = `
+
+            <div class="product-number">
+                ${String(
+                    database.products.indexOf(
+                        product
+                    ) + 1
+                ).padStart(2, "0")}
+            </div>
+
+
+            <div class="product-main">
+
+                <div>
+
+                    <span
+                        class="product-category">
+
+                        ${escapeHtml(
+                            categoryName
+                        )}
+
+                    </span>
+
+
+                    <h3>
+                        ${escapeHtml(name)}
+                    </h3>
+
+                </div>
+
+
+                <div class="product-arrow">
+                    ↗
+                </div>
+
+            </div>
+
+
+            <div class="product-description">
+
+                ${escapeHtml(description)}
+
+            </div>
+
+
+            <button
+                class="product-button"
+                onclick="openProduct('${escapeAttribute(product.id)}')">
+
+                <span>
+                    ${
+                        translations[
+                            currentLanguage
+                        ].read
+                    }
+                </span>
+
+                <span class="button-arrow">
+                    →
+                </span>
+
+            </button>
+
+        `;
+
+
+        container.appendChild(card);
+
+    });
+
+}
+
+
+/* ==========================================
+   PRODUCT NAME
+========================================== */
+
+function getName(product) {
+
+    return product.name?.[
+        currentLanguage
+    ]
+    ||
+    product.name?.ru
+    ||
+    product.name?.ky
+    ||
+    product.name?.en
+    ||
+    product.id;
+
+}
+
+
+/* ==========================================
+   PRODUCT DESCRIPTION
+========================================== */
+
+function getDescription(product) {
+
+    return product.description?.[
+        currentLanguage
+    ]
+    ||
+    product.description?.ru
+    ||
+    product.description?.ky
+    ||
+    product.description?.en
+    ||
+    "";
+
+}
+
+
+/* ==========================================
+   OPEN PRODUCT
+========================================== */
+
+function openProduct(id) {
+
+    const product =
+        database.products.find(
+            item => item.id === id
+        );
+
+
+    if (!product) return;
+
+
+    const name =
+        getName(product);
+
+
+    const description =
+        getDescription(product);
+
+
+    const category =
+        database.categories.find(
+            item =>
+                item.id ===
+                product.category_id
+        );
+
+
+    const categoryName =
+        category
+            ?.name?.[
+                currentLanguage
+            ]
+        ||
+        "";
+
+
+    const number =
+        database.products.indexOf(
+            product
+        ) + 1;
+
+
+    document.getElementById(
+        "modal-content"
+    ).innerHTML = `
+
+        <div class="modal-number">
+
+            ${String(number)
+                .padStart(2, "0")}
+
+        </div>
+
+
+        <div class="modal-symbol">
+            ✦
+        </div>
+
+
+        <div class="modal-category">
+
+            ${escapeHtml(
+                categoryName
+            )}
+
+        </div>
+
+
+        <h2>
+            ${escapeHtml(name)}
+        </h2>
+
+
+        <div class="modal-divider"></div>
+
+
+        <p>
+            ${escapeHtml(description)}
+        </p>
+
+    `;
+
+
+    document
+        .getElementById("modal")
+        .classList.add("show");
+
+
+    document.body.classList.add(
+        "modal-open"
+    );
+
+}
+
+
+/* ==========================================
+   CLOSE MODAL
+========================================== */
+
+function closeModal() {
+
+    document
+        .getElementById("modal")
+        .classList.remove("show");
+
+
+    document.body.classList.remove(
+        "modal-open"
+    );
+
+}
+
+
+/* ==========================================
+   LANGUAGE
+========================================== */
+
+document
+    .querySelectorAll(".language")
+    .forEach(button => {
+
+        button.addEventListener(
+            "click",
+            () => {
+
+                document
+                    .querySelectorAll(".language")
+                    .forEach(item =>
+                        item.classList.remove(
+                            "active"
+                        )
+                    );
+
+
+                button.classList.add(
+                    "active"
+                );
+
+
+                currentLanguage =
+                    button.dataset.lang;
+
+
+                if (database) {
+
+                    updateInterface();
+
+                    renderFilters();
+
+                    renderProducts();
+
+                }
+
+            }
+        );
+
+    });
+
+
+/* ==========================================
+   ESCAPE
+========================================== */
+
+function escapeHtml(value) {
+
+    return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+
+}
+
+
+function escapeAttribute(value) {
+
+    return String(value)
+        .replace(/'/g, "\\'")
+        .replace(/"/g, "&quot;");
+
+}
+
+
+/* ==========================================
+   ESC KEY
+========================================== */
+
+document.addEventListener(
+    "keydown",
+    event => {
+
+        if (
+            event.key === "Escape"
+        ) {
+
+            closeModal();
+
+        }
+
+    }
+);
+
+
+/* ==========================================
+   START
+========================================== */
+
+loadDatabase();
+
+</script>
+
+</body>
+</html>
